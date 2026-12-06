@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班级学生服务系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #b8e0f5 0%, #e8f4fc 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* ===== 顶部栏 ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f6fb2;
+            padding: 1px;
+        }
+
+        .header .logo img {
+            height: 47px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .main-card {
+            background: #fff8ec;
+            border-radius: 25px;
+            padding: 28px 24px 32px;
+            box-shadow: 0 8px 24px rgba(31, 111, 178, 0.15);
+        }
+
+        .main-card h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #1f6fb2;
+            margin-bottom: 18px;
+        }
+
+        .main-card h2 {
+            font-size: 20px;
+            color: #8a5a2b;
+            margin: 28px 0 16px;
+            padding-left: 10px;
+            border-left: 4px solid #e8a33d;
+        }
+
+        /* ===== 资讯卡片 ===== */
+        .notice {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px 26px;
+            line-height: 1.8;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .notice .tag {
+            display: inline-block;
+            background: #ffe9c7;
+            color: #c47a1a;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ===== 工作台功能入口 ===== */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            list-style: none;
+        }
+
+        .work-grid li a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 22px 10px;
+            background: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #333;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .work-grid li a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(31, 111, 178, 0.2);
+            color: #1f6fb2;
+        }
+
+        .work-grid .icon {
+            font-size: 30px;
+        }
+
+        /* ===== 图片展示区 ===== */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            height: 450px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== 页内底部导航 ===== */
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: #1f6fb2;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 10px 26px;
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .footer-nav a:hover {
+            background: #1f6fb2;
+            color: #ffffff;
+        }
+
+        /* ===== 版权栏 ===== */
+        .copyright {
+            text-align: center;
+            background: #8b4513;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 6px;
+            margin-top: 20px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <header class="header">
+        <p class="title">2026级软件工程1班--班级学生系统</p>
+        <div class="logo">
+            <img src="images/school.jpg" alt="校徽无法显示">
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <main class="main-card">
+            <h1>最新资讯</h1>
+            <p class="notice">
+                <span class="tag">喜讯</span><br>
+                最新消息！我们班在某个比赛中取得一等奖！值得祝贺！
+            </p>
+
+            <h2>工作台</h2>
+            <ul class="work-grid">
+                <li><a href="qian.html"><span class="icon"></button>✅</span>签到</a></li>
+                <li><a href="tou.html"><span class="icon">🗳️</span>投票</a></li>
+                <li><a href="feedback.html" ><span class="icon">💡</span>建议</a></li>
+                <li><a href="information.html"><span class="icon">📢</span>通知</a></li>
+            </ul>
+
+            <!-- 图片展示 -->
+            <div class="gallery">
+                <img src="images/No Smoking.jpg" width="400px" alt="图片无法显示">
+                <img src="images/NaiLong.jpg" width="400px" height="594px" alt="图片无法显示">
+            </div>
+
+            <!-- 页内导航 -->
+            <nav class="footer-nav">
+                <p><a href="Home page2.html">首页</a></p>
+                <p><a href="my space.html">我的空间</a></p>
+            </nav>
+        </main>
+    </div>
+
+    <!-- 版权栏 -->
+    <footer class="copyright">
+        <p>©2026.奶娃.保留所有权利</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的空间</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #b8e0f5 0%, #e8f4fc 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 标题栏 ===== */
+        .head {
+            text-align: center;
+            padding: 24px 16px 12px;
+        }
+
+        .head h1 {
+            font-size: 26px;
+            color: #1f6fb2;
+            letter-spacing: 2px;
+        }
+
+        .head p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #5c8bb0;
+        }
+
+        /* ===== 主卡片 ===== */
+        .mainbody {
+            flex: 1;
+            width: 90%;
+            max-width: 760px;
+            margin: 16px auto 24px;
+            background: #fff8ec;
+            border-radius: 25px;
+            padding: 28px 26px 30px;
+            box-shadow: 0 8px 24px rgba(31, 111, 178, 0.15);
+        }
+
+        /* ===== 通用隐藏 ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== 登录区 ===== */
+        .login-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #b8e0f5;
+        }
+
+        .login-box h2 {
+            font-size: 20px;
+            color: #1f6fb2;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #8a5a2b;
+            margin-bottom: 8px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px 18px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #333;
+            background: #f7fbfe;
+            border: 3px solid #e6eef5;
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input:focus {
+            border-color: #1f6fb2;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(31, 111, 178, 0.12);
+        }
+
+        .btn {
+            display: inline-block;
+            min-width: 140px;
+            padding: 12px 34px;
+            background: #1f6fb2;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(31, 111, 178, 0.3);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            background: #185a92;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(31, 111, 178, 0.35);
+        }
+
+        .btn-mini {
+            min-width: auto;
+            padding: 8px 22px;
+            font-size: 15px;
+        }
+
+        .btn-ghost {
+            background: #ffffff;
+            color: #1f6fb2;
+            border: 3px solid #b8e0f5;
+            box-shadow: none;
+        }
+
+        .btn-ghost:hover {
+            background: #eaf5fc;
+            box-shadow: none;
+        }
+
+        .login-box .btn {
+            display: block;
+            margin: 24px auto 0;
+        }
+
+        .tip {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13px;
+            color: #9aa7b1;
+        }
+
+        /* ===== 用户信息条 ===== */
+        .user-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #e8a33d;
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #7fc4ef, #1f6fb2);
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(31, 111, 178, 0.3);
+        }
+
+        .user-bar .name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f6fb2;
+        }
+
+        .user-bar .sub {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #8b98a5;
+        }
+
+        /* ===== 功能卡片网格 ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .func {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 22px 14px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .func:hover {
+            transform: translateY(-4px);
+            border-color: #b8e0f5;
+            box-shadow: 0 8px 20px rgba(31, 111, 178, 0.18);
+        }
+
+        .func .icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .func .txt {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* ===== 子面板（个人信息 / 清理 / 设置） ===== */
+        .sub-panel {
+            margin-top: 22px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #b8e0f5;
+        }
+
+        .sub-panel h3 {
+            font-size: 18px;
+            color: #1f6fb2;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #e6eef5;
+        }
+
+        .sub-panel .back {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* 信息列表 */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 8px;
+            font-size: 15px;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list .k {
+            color: #8b98a5;
+        }
+
+        .info-list .v {
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* 清理进度条 */
+        .junk-size {
+            text-align: center;
+            font-size: 15px;
+            color: #5c6b78;
+            margin-bottom: 16px;
+        }
+
+        .junk-size strong {
+            color: #d9534f;
+            font-size: 20px;
+        }
+
+        .progress {
+            height: 16px;
+            background: #e6eef5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #7fc4ef, #1f6fb2);
+            border-radius: 10px;
+            transition: width 0.25s;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            color: #1f6fb2;
+            font-weight: 700;
+            min-height: 20px;
+        }
+
+        /* 设置开关 */
+        .set-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 8px;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .set-row:last-child {
+            border-bottom: none;
+        }
+
+        .set-row .label {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .set-row .label small {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+            color: #9aa7b1;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 27px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #cbd5df;
+            border-radius: 27px;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            left: 3px;
+            top: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: transform 0.25s;
+        }
+
+        .switch input:checked + .slider {
+            background: #1f6fb2;
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(23px);
+        }
+
+        /* 退出按钮 */
+        .logout {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        /* ===== 页内底部导航 ===== */
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 28px;
+        }
+
+        .footer-nav a {
+            display: inline-block;
+            padding: 10px 26px;
+            background: #ffffff;
+            color: #1f6fb2;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        .footer-nav a:hover {
+            background: #1f6fb2;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* 当前页高亮 */
+        .footer-nav a.active {
+            background: #1f6fb2;
+            color: #ffffff;
+        }
+
+        /* ===== 版权栏 ===== */
+        footer {
+            text-align: center;
+            background: #8b4513;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 7px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题 -->
+    <header class="head">
+        <h1>我的空间</h1>
+        <p>登录后管理你的班级信息</p>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="mainbody">
+
+        <!-- ===== 视图一：登录 ===== -->
+        <section id="loginView">
+            <div class="login-box">
+                <h2>账号登录</h2>
+                <div class="field">
+                    <label for="username">账号</label>
+                    <input type="text" id="username" placeholder="请输入学号或手机号">
+                </div>
+                <div class="field">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <button class="btn" onclick="doLogin()">登录</button>
+                <p class="tip">演示页面，账号密码随便填即可登录</p>
+            </div>
+        </section>
+
+        <!-- ===== 视图二：个人中心 ===== -->
+        <section id="homeView" class="hidden">
+
+            <!-- 用户信息条 -->
+            <div class="user-bar">
+                <div class="avatar">奶</div>
+                <div>
+                    <p class="name">奶娃</p>
+                    <p class="sub">2026级 软件工程1班 · 学号 2026010101</p>
+                </div>
+            </div>
+
+            <!-- 四个功能入口 -->
+            <div class="grid">
+                <div class="func" onclick="openPanel('infoPanel')">
+                    <span class="icon">👤</span>
+                    <span class="txt">个人信息</span>
+                </div>
+                <div class="func" onclick="openPanel('cleanPanel')">
+                    <span class="icon">🧹</span>
+                    <span class="txt">清除垃圾</span>
+                </div>
+                <div class="func" onclick="openPanel('setPanel')">
+                    <span class="icon">⚙️</span>
+                    <span class="txt">设置</span>
+                </div>
+                <div class="func" onclick="doLogout()">
+                    <span class="icon">🚪</span>
+                    <span class="txt">退出登录</span>
+                </div>
+            </div>
+
+            <!-- 个人信息面板 -->
+            <div id="infoPanel" class="sub-panel hidden">
+                <h3>个人信息</h3>
+                <ul class="info-list">
+                    <li><span class="k">姓名</span><span class="v">奶娃</span></li>
+                    <li><span class="k">学号</span><span class="v">2026010101</span></li>
+                    <li><span class="k">班级</span><span class="v">2026级 软件工程1班</span></li>
+                    <li><span class="k">专业</span><span class="v">软件工程</span></li>
+                    <li><span class="k">手机号</span><span class="v">138****8888</span></li>
+                    <li><span class="k">宿舍</span><span class="v">3栋 402</span></li>
+                </ul>
+                <div class="back">
+                    <button class="btn btn-mini btn-ghost" onclick="closePanel('infoPanel')">返回</button>
+                </div>
+            </div>
+
+            <!-- 清除垃圾面板 -->
+            <div id="cleanPanel" class="sub-panel hidden">
+                <h3>清除垃圾</h3>
+                <p class="junk-size">检测到可清理垃圾：<strong id="junkNum">1.28 GB</strong></p>
+                <div class="progress"><span id="bar"></span></div>
+                <p class="progress-text" id="progressText"></p>
+                <div class="back">
+                    <button class="btn btn-mini" id="cleanBtn" onclick="doClean()">开始清理</button>
+                    <button class="btn btn-mini btn-ghost" onclick="closePanel('cleanPanel')">返回</button>
+                </div>
+            </div>
+
+            <!-- 设置面板 -->
+            <div id="setPanel" class="sub-panel hidden">
+                <h3>设置</h3>
+                <div class="set-row">
+                    <span class="label">消息通知<small>接收班级通知推送</small></span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="set-row">
+                    <span class="label">匿名反馈<small>提交建议时不显示姓名</small></span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="set-row">
+                    <span class="label">自动签到<small>每天进页面自动完成签到</small></span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="set-row">
+                    <span class="label">深色模式<small>夜间浏览更护眼</small></span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="back">
+                    <button class="btn btn-mini btn-ghost" onclick="closePanel('setPanel')">返回</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 页内导航 -->
+        <nav class="footer-nav">
+            <a href="Home page2.html">首页</a>
+            <a href="#" class="active">我的空间</a>
+        </nav>
+    </main>
+
+    <!-- 版权栏 -->
+    <footer>©2026.奶娃.保留所有权利</footer>
+
+    <script>
+        /* ===== 登录 / 退出 ===== */
+        function doLogin() {
+            var user = document.getElementById("username").value.trim();
+            var pass = document.getElementById("password").value.trim();
+
+            if (user === "" || pass === "") {
+                alert("账号和密码不能为空！");
+                return;
+            }
+
+            alert("登录成功，欢迎回来！");
+            document.getElementById("loginView").classList.add("hidden");
+            document.getElementById("homeView").classList.remove("hidden");
+        }
+
+        function doLogout() {
+            if (!confirm("确定要退出登录吗？")) return;
+            document.getElementById("homeView").classList.add("hidden");
+            document.getElementById("loginView").classList.remove("hidden");
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            closeAllPanels();
+        }
+
+        /* ===== 面板开关 ===== */
+        function openPanel(id) {
+            closeAllPanels();
+            document.getElementById(id).classList.remove("hidden");
+            document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function closePanel(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        function closeAllPanels() {
+            var panels = document.querySelectorAll(".sub-panel");
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.add("hidden");
+            }
+        }
+
+        /* ===== 清除垃圾 ===== */
+        var cleaning = false;
+
+        function doClean() {
+            if (cleaning) return;
+
+            cleaning = true;
+            var bar = document.getElementById("bar");
+            var text = document.getElementById("progressText");
+            var btn = document.getElementById("cleanBtn");
+            var percent = 0;
+
+            btn.innerText = "清理中…";
+            bar.style.width = "0%";
+            text.innerText = "正在扫描缓存文件…";
+
+            var timer = setInterval(function () {
+                percent += 5;
+                bar.style.width = percent + "%";
+
+                if (percent === 40) text.innerText = "正在清理临时文件…";
+                if (percent === 75) text.innerText = "正在清理缩略图缓存…";
+
+                if (percent >= 100) {
+                    clearInterval(timer);
+                    bar.style.width = "100%";
+                    text.innerText = "清理完成，共释放 1.28 GB 空间 ✓";
+                    document.getElementById("junkNum").innerText = "0 MB";
+                    btn.innerText = "再清理一次";
+                    cleaning = false;
+                    alert("垃圾清理完成，已释放 1.28 GB 空间！");
+                }
+            }, 80);
+        }
+    </script>
+</body>
+</html>

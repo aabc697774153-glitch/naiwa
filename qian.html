@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>签到</title>
+    <style>
+        body{
+            background: linear-gradient/* 渐变函数 */(135deg, #b8e0f5 0%, #e8f4fc 100%);       /* #b8e0f5 0%：从起点开始先输出该颜色； #e8f4fc 100%：结束用该颜色 */
+            margin: 0;
+            min-height: 100vh;
+            display: flex;        /* 弹性布局 */
+            flex-direction: column;
+        }
+        .qian {
+            font-size: 30px;
+            text-align: center;
+        }
+        .qian2 {
+            background: #fff8ec;
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin-top: 20px;
+        }
+        .qian2 p {
+            text-align: center;
+            font-size: 18px;
+        }
+        .underline-text{
+            text-decoration: underline;
+        }
+        a {
+            text-decoration: none;
+            color: #000000;
+            font-size: 30px;
+            background-color: #b8e0f5;
+            border-radius: 20px;
+            padding: 10px 24px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        /* 鼠标悬停样式 */
+        a:hover{
+            background-color:#9cd2ee;
+        }
+        .total {
+            max-width: 960px;
+            margin: 40px auto;        /* 水平方向居中，上下40px */
+            padding: 0 16px;
+            flex: 1;
+        }
+        footer {
+            text-align: center;
+            background: #8b4513;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 6px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);       /* 盒子阴影 */
+        }
+    </style>
+
+</head>
+<body>
+    <div class="total">
+        <div class="qian">
+           <h1>签到</h1>
+        </div>        
+        <div class="qian2">
+            <p><span class="underline-text">学习委员 彭瑞君</span> 发布了一个<span class="underline-text">晚修</span>签到，点击签到即可完成签到</p>
+            <p><a href="javascript:abc()"><strong>签到</strong></a></p>
+            <script src="qian.js"></script>
+        </div>
+    </div>
+    <footer>©2026.奶娃.保留所有权利</footer>
+</body>
+</html>

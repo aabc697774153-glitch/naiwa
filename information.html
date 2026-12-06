@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通知</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #b8e0f5 0%, #e8f4fc 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 标题栏 ===== */
+        .head {
+            text-align: center;
+            padding: 24px 16px 12px;
+        }
+
+        .head h1 {
+            font-size: 26px;
+            color: #1f6fb2;
+            letter-spacing: 2px;
+        }
+
+        .head p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #5c8bb0;
+        }
+
+        /* ===== 主容器 ===== */
+        .mainbody {
+            flex: 1;
+            width: 90%;
+            max-width: 760px;
+            margin: 16px auto 24px;
+            background: #fff8ec;
+            border-radius: 25px;
+            padding: 28px 26px 30px;
+            box-shadow: 0 8px 24px rgba(31, 111, 178, 0.15);
+        }
+
+        /* ===== 每条通知卡片 ===== */
+        .one,
+        .two {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #b8e0f5;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .one:hover,
+        .two:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(31, 111, 178, 0.15);
+        }
+
+        /* ===== 卡片头部：状态 + 名字 ===== */
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-head h4 {
+            font-size: 17px;
+            color: #1f6fb2;
+        }
+
+        /* 状态标签 */
+        .status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        .status-work {
+            background: #e3f6e8;
+            color: #2e9e50;
+        }
+
+        .status-study {
+            background: #ffe9c7;
+            color: #c47a1a;
+        }
+
+        /* ===== 通知正文 ===== */
+        .one p,
+        .two p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #5c6b78;
+        }
+
+        /* ===== 版权栏 ===== */
+        footer {
+            text-align: center;
+            background: #8b4513;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 7px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题 -->
+    <header class="head">
+        <h1>通知</h1>
+        <p>班级最新消息都在这里</p>
+    </header>
+
+    <!-- 通知列表 -->
+    <main class="mainbody">
+        <div class="one">
+            <div class="card-head">
+                <span class="status status-work">工作中</span>
+                <h4>辅导员 何三玲</h4>
+            </div>
+            <p>请同学们注意，下午有一个活动需要参加。</p>
+        </div>
+
+        <div class="two">
+            <div class="card-head">
+                <span class="status status-study">学习中</span>
+                <h4>班长 林丹</h4>
+            </div>
+            <p>我发布了一个投票，请同学们及时前往投票处投票</p>
+        </div>
+    </main>
+
+    <!-- 版权栏 -->
+    <footer>©2026.奶娃.保留所有权利</footer>
+</body>
+</html>

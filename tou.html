@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投票</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #b8e0f5 0%, #e8f4fc 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 标题栏 ===== */
+        .head {
+            text-align: center;
+            padding: 24px 16px 12px;
+        }
+
+        .head h1 {
+            font-size: 26px;
+            color: #1f6fb2;
+            letter-spacing: 2px;
+        }
+
+        /* ===== 主卡片 ===== */
+        .mainbody {
+            flex: 1;
+            width: 90%;
+            max-width: 760px;
+            margin: 16px auto 24px;
+            background: #fff8ec;
+            border-radius: 25px;
+            padding: 28px 26px 30px;
+            box-shadow: 0 8px 24px rgba(31, 111, 178, 0.15);
+        }
+
+        .desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #5c6b78;
+            padding-left: 10px;
+            border-left: 4px solid #e8a33d;
+            margin-bottom: 24px;
+        }
+
+        /* ===== 选项 ===== */
+        .option1,
+        .option2,
+        .option3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 3px solid #e6eef5;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .option1:hover,
+        .option2:hover,
+        .option3:hover {
+            border-color: #b8e0f5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(31, 111, 178, 0.12);
+        }
+
+        /* 选中时整块高亮 */
+        .option1:has(input:checked),
+        .option2:has(input:checked),
+        .option3:has(input:checked) {
+            border-color: #1f6fb2;
+            background: #f2f9ff;
+            box-shadow: 0 6px 16px rgba(31, 111, 178, 0.2);
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1f6fb2;
+            cursor: pointer;
+        }
+
+        label {
+            flex: 1;
+            font-size: 17px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* ===== 提交按钮（与签到页一致） ===== */
+        .sunmiut {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .sunmiut a {
+            display: inline-block;
+            min-width: 140px;
+            padding: 12px 34px;
+            background: #1f6fb2;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(31, 111, 178, 0.3);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .sunmiut a:hover {
+            background: #185a92;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(31, 111, 178, 0.35);
+        }
+
+        /* ===== 版权栏 ===== */
+        footer {
+            text-align: center;
+            background: #8b4513;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 7px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题 -->
+    <header class="head">
+        <h1>请投出你宝贵的一票</h1>
+    </header>
+
+    <!-- 主卡片 -->
+    <main class="mainbody">
+        <p class="desc">班长 林丹发布了一个团建地投票，请根据已有的选项选择</p>
+
+        <div class="option1">
+            <input type="radio" id="1" name="place" value="操场" checked>
+            <label for="1">操场</label>
+        </div>
+
+        <div class="option2">
+            <input type="radio" id="2" name="place" value="教室">
+            <label for="2">教室</label>
+        </div>
+
+        <div class="option3">
+            <input type="radio" id="3" name="place" value="孔子广场">
+            <label for="3">孔子广场</label>
+        </div>
+
+        <div class="sunmiut">
+            <a href="javascript:bbb()"><strong>提交</a></strong>
+            <script src="tou.js"></script>
+
+        </div>
+    </main>
+
+    <!-- 版权栏 -->
+    <footer>©2026.奶娃.保留所有权利</footer>
+</body>
+</html>
